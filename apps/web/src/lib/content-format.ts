@@ -3,7 +3,8 @@ import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 
-const LEGACY_EXTENSIONS = [StarterKit, Image, Link];
+// StarterKit 3 brings its own Link and Underline; old pages were saved with this Link and no Underline.
+const LEGACY_EXTENSIONS = [StarterKit.configure({ link: false, underline: false }), Image, Link];
 
 /** Old pages store TipTap ProseMirror JSON; new pages store CKEditor HTML directly. */
 export function isLegacyDoc(content: string): boolean {
